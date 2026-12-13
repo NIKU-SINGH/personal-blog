@@ -6,7 +6,11 @@ import matter from "gray-matter";
 import React from "react";
 import MarkdownWithIds from "@/components/MarkdownWithIds";
 import TableOfContents from "@/components/TableOfContents";
+import { getReaderCount } from "@/utils/readerCount";
 import { extractHeadings } from "@/utils/extractHeadings";
+
+// Rebuild hourly so the reader count stays fresh while pages stay static.
+export const revalidate = 3600;
 
 interface BlogPageProps {
   params: Promise<{ year: string; slug: string }>;
@@ -62,6 +66,7 @@ export default async function BlogPage({
   };
 
   const headings = extractHeadings(content);
+  const readers = await getReaderCount(`/posts/${year}/${slug}`);
 
   return (
     <main className="min-h-screen">
@@ -69,7 +74,17 @@ export default async function BlogPage({
         <div className="max-w-xl mx-auto px-4">
           <PageHeader
             title={data.title as string}
-            meta={formatDate(data.date as string)}
+            meta={
+              <span className="flex flex-col items-end">
+                <span>{formatDate(data.date as string)}</span>
+                {readers !== null && readers > 0 && (
+                  <span className="text-xs text-gray-400/80">
+                    {readers.toLocaleString("en-US")}{" "}
+                    {readers === 1 ? "reader" : "readers"}
+                  </span>
+                )}
+              </span>
+            }
           />
         </div>
       </div>
