@@ -1,0 +1,27 @@
+Uh, is it possible to have a view count on my blog, just to see how many people have actually come there and read the blog? If yes, how to do it? Do I need a DB for that?
+
+---
+
+It's possible. And also, I see that when I load the blocks, the images are loading a bit uh, not nicely, like it's not fast. I mean, just look at like how it can be optimized. And yeah,
+
+---
+
+yes go ahead with the image fixes
+
+---
+
+https://benji.org/annotating
+which font or maybe line height or other styles this particular website is using. I pasted a screenshot. I wanted something similar like that, but our website seems a bit more having spaces in the different lines.
+
+---
+
+ye go ahead with the ui improvements
+
+---
+
+fix the missing paragraph gaps too
+You can see in the screenshot that there is a proper contrast between the black and the grays. So I want something similar like that.
+
+---
+
+that we see on the right side, the index or the list of the items on the blog. Can you make it render like this screenshot that I've pasted?
