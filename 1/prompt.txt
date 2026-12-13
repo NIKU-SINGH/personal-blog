@@ -1,0 +1,127 @@
+https://benji.org/annotating
+Can you think of some other font that I can use instead of this?
+
+---
+
+yes swap it to Geist so I can compare
+
+---
+
+Instead of underlining, can you just make it highlighted by like changing the color to some black? Initially it should be some little lighter shade of black, and when I highlight it, like we can make it some shade of black. I pasted the screenshot of how Benji does.
+
+---
+
+Can you remove the underline that we have for listing of the blocks? Can you make the first word or title like maybe black highlighted, like in the screenshot of Benji?
+
+---
+
+Can you reduce the gap between the different blocks rows? That seems too much wide.
+
+---
+
+Like, see how Benzi has properly spaced, maybe something like that.
+
+---
+
+https://github.com/NIKU-SINGH
+Now can you change the description that I have for myself, because I haven't mentioned that I work at Kavya AI. Maybe mention that, and also like that I'm working on coding agentic harnesses, code review bots, doing evals and those things, and also reflect that in the about me page as well.
+
+---
+
+Also, Code Compass is my new project. Can you update the projects list as well? And that's why I pasted my GitHub account. Like, you can reflect from that.
+
+---
+
+company name is kavia AI and the role is applied ai engineer
+
+---
+
+Can you make the sections like this, like writing, projects, socials?
+
+---
+
+Also add a work section like this, and like clicking on that should take me to that particular a page where I'll write like what I have worked.
+
+---
+
+We can get rid of the paragraph that we have, like in the I'm currently working at, I'm contributing to that, yada yada.
+
+---
+
+In the Leaf Square Labs, like founding software engineer, not front-end lead.
+
+---
+
+Description for Code Compass seems to be a bit big. Can you fit it in one sentence?
+
+---
+
+contine
+
+---
+
+Also, the text read more and view more should be underlined, and maybe the placement of that can be towards the right side below the date sections. What do you think?
+
+---
+
+Now this is my resume. I have attached as a PDF. So what you can do is, like, for each of the work section or work pages, you can copy the references what I have pasted here and write that.
+
+---
+
+So like if the work is not coming in one line, like maybe you can write it below now, like if the title is very big, second line.
+
+---
+
+<pasted_content id="1deb">
+Trumio AI January 2024 – March 2024
+Software Engineer Intern Remote
+• Built a modular Admin Dashboard using React.js and Material UI, supporting dynamic views and role-based
+access.
+• Improved data load times by 35% through server-side pagination and optimized MongoDB aggregate queries.
+</pasted_content id="1deb">
+
+elow are gsco certificates ucan attach at gitlab wokr page
+https://drive.google.com/file/d/REDACTED/view?usp=sharing
+https://drive.google.com/file/d/REDACTED/view?usp=sharing
+
+---
+
+Also check on the GitHub, like I have also made a VS Code extension known as tabit. Mention that as well, no?
+
+---
+
+One thing is that like in the Benji's blog, like whenever you click on any blog or inside any page, the top heading is written like that, name, heading and the date, and as soon as you scroll a bit top, like the name becomes the back button, and if you just hover back to it, like you can see the name or like that. Can you make it something similar like that?
+
+---
+
+Can you see the difference between there and ours? Like they have a heading very well defined. It's way much on the left, and it's not interrupting the scroll. Ours is interrupting.
+
+---
+
+https://benji.org/stageshow Can I get the headings like this? I see that like in Benji's blog, I think there is consistency in the heading, and in ours it is not. Also, I pasted the blog of Benji. Also there is proper spacing between heading and like its content bodies, and I think the font is also. I would say the weight is a bit less, or maybe something weight seems to be a bit different.
+
+---
+
+By the way, Code Compass is the new project that I'm building, so it should be new, not the tabit.
+
+---
+
+You see how clean that is, like proper separation between different sections and proper separation between heading and the body. Ours is a bit weird, or maybe the gap is not that much.
+
+---
+
+Outside of work, I enjoy contributing to open source and exploring problems at the intersection of UX, infra, and developer experience.
+
+For this, right, like outside of work, I enjoy contributing to open source, building my own tools in the DevTools domains. I like working at the intersection of AI and dev tools. Also like write my love for movies, travel. Books.
+
+---
+
+Also, when I'm at the top and hover over my name, like you can add a slides animation that my name is moving towards the left and a left arrow is appearing which moves me back, maybe something like that, to show the back. That is a back button as well.
+
+---
+
+not in front of the name but rather completely replacing that name. Okay, a back button.
+
+---
+
+Can you stage the changes and create a PR and merge those changes to main?
