@@ -3,7 +3,7 @@ import HomeLink from "./HomeLink";
 
 interface PageHeaderProps {
   title: React.ReactNode;
-  meta?: string; // date or period, shown on the right
+  meta?: React.ReactNode; // date or period, shown on the right
 }
 
 export default function PageHeader({ title, meta }: PageHeaderProps) {
