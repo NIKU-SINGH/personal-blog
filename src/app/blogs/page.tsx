@@ -1,5 +1,6 @@
+import PageHeader from "@/components/PageHeader";
 import { getAllBlogs } from "@/utils/readBlogs";
-import YearGroupedList from "@/components/YearGroupedList";
+import SectionList from "@/components/SectionList";
 
 export default async function BlogsPage() {
   const blogs = await getAllBlogs();
@@ -16,9 +17,9 @@ export default async function BlogsPage() {
   }));
 
   return (
-    <main className="max-w-xl mx-auto my-8 px-4 text-sm">
-      <h1 className="text-2xl font-semibold mb-8">All Blogs</h1>
-      <YearGroupedList heading="Writing" items={items} />
+    <main className="max-w-xl mx-auto py-10 px-4 text-sm">
+      <PageHeader title="All Blogs" />
+      <SectionList heading="Writing" items={items} />
     </main>
   );
 }

@@ -1,7 +1,7 @@
+import PageHeader from "@/components/PageHeader";
 import React from "react";
 import { notFound } from "next/navigation";
 import path from "path";
-import BackButton from "@/components/BackButton";
 import { getAllMarkdown, getMarkdownContent, normalizeDate } from "@/utils/readMarkdown";
 import MarkdownWithIds from "@/components/MarkdownWithIds";
 
@@ -43,15 +43,11 @@ export default async function WeekNoteDetail({ params }: WeekNotePageProps) {
     <div className="relative min-h-screen">
       <div className="flex flex-col py-10 px-4 bg-white text-gray-500 text-sm max-w-xl mx-auto">
         <div className="max-w-xl w-full">
-          <h1 className="text-2xl font-semibold mb-1 text-gray-900">{note.data.title}</h1>
-          <p className="text-gray-400 mb-6 text-xs">{formattedDate}</p>
+          <PageHeader title={note.data.title} meta={formattedDate} />
           <article className="prose prose-sm text-gray-600">
             <MarkdownWithIds>{note.content}</MarkdownWithIds>
           </article>
         </div>
-      </div>
-      <div className="fixed right-24 top-10 hidden lg:block">
-        <BackButton />
       </div>
     </div>
   );

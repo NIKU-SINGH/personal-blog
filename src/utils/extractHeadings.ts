@@ -23,7 +23,8 @@ export function extractHeadings(content: string): Heading[] {
     found.push({
       index: match.index,
       level: match[1].length,
-      text: match[2].trim(),
+      // Drop inline markdown (e.g. "### **Title**") so the index shows plain text
+      text: match[2].replace(/(\*\*|__|\*|`)/g, "").trim(),
     });
   }
 

@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import { notFound } from "next/navigation";
 import fs from "fs/promises";
 import path from "path";
@@ -66,21 +67,10 @@ export default async function BlogPage({
     <main className="min-h-screen">
       <div className="pt-10">
         <div className="max-w-xl mx-auto px-4">
-          {/* <h1 className="text-3xl font-semibold  mb-2">
-            {data.title as string}
-          </h1>
-
-          <div className="text-gray-600 text-sm mb-8">
-            {formatDate(data.date as string)} •{" "}
-            {(data.author as string) || "Anonymous"}
-          </div> */}
-          <h1 className="text-2xl font-semibold mb-1">
-            {data.title as string}
-          </h1>
-          <div className="text-sm text-gray-500 mb-6">
-            {formatDate(data.date as string)} •{" "}
-            {(data.author as string) || "Anonymous"}
-          </div>
+          <PageHeader
+            title={data.title as string}
+            meta={formatDate(data.date as string)}
+          />
         </div>
       </div>
 
@@ -90,7 +80,7 @@ export default async function BlogPage({
             <MarkdownWithIds>{content as string}</MarkdownWithIds>
           </article>
         </div>
-        <div className="fixed right-24 top-10">
+        <div className="fixed right-6 top-10">
           <TableOfContents headings={headings} />
         </div>
       </div>

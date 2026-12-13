@@ -1,3 +1,5 @@
+import PageHeader from "@/components/PageHeader";
+
 export default function Papershelf() {
   const papers = {
     "Recent Reads": [
@@ -75,7 +77,7 @@ export default function Papershelf() {
   return (
     <div className="flex flex-col py-10 px-4 bg-white  text-sm max-w-xl mx-auto">
       <div className="max-w-xl w-full">
-        <h1 className="text-2xl font-semibold mb-6">Papershelf</h1>
+        <PageHeader title="Papershelf" />
 
         <p className="text-gray-600 mb-8">
           A curated collection of research papers, technical articles, and

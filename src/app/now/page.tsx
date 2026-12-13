@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import React from "react";
 import fs from "fs/promises";
 import path from "path";
@@ -33,8 +34,7 @@ export default async function Now() {
     <div className="relative min-h-screen">
       <div className="flex flex-col py-10 px-4 bg-white text-gray-500 text-sm max-w-xl mx-auto">
         <div className="max-w-xl w-full">
-          <h1 className="text-2xl font-semibold mb-2 text-gray-900">Now</h1>
-          <p className="italic text-xs">Last updated in {lastUpdated}.</p>
+          <PageHeader title="Now" meta={`Updated ${lastUpdated}`} />
           <p className="mb-8 italic text-xs">
             Inspired by{" "}
             <a
@@ -65,7 +65,7 @@ export default async function Now() {
           </article>
         </div>
       </div>
-      <div className="fixed right-24 top-10 hidden lg:block">
+      <div className="fixed right-6 top-10">
         <TableOfContents headings={headings} />
       </div>
     </div>

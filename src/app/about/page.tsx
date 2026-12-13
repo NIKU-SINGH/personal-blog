@@ -1,9 +1,10 @@
+import PageHeader from "@/components/PageHeader";
 
 export default function About() {
   return (
     <div className="flex flex-col py-10 px-4 bg-white text-gray-500 text-sm max-w-xl mx-auto">
       <div className="max-w-xl w-full">
-        <h1 className="text-2xl font-semibold mb-6 text-gray-900">About Me</h1>
+        <PageHeader title="About Me" />
 
 
         {/* Rest of the content */}
@@ -11,8 +12,9 @@ export default function About() {
           <section>
             <h2 className="text-lg font-medium mb-3 text-gray-900">Background</h2>
             <p className="mb-4">
-              I&apos;m a full-stack developer based in India with a strong focus
-              on data-intensive systems, scalable web apps, and real-time
+              I&apos;m a software engineer based in India, currently working as
+              an Applied AI Engineer at Kavia AI. My background is in full-stack development, with a
+              focus on data-intensive systems, scalable web apps, and real-time
               interfaces. I have a strong product sense and enjoy building
               solutions that solve real-world problems.
             </p>
@@ -53,15 +55,15 @@ export default function About() {
           <section>
             <h2 className="text-lg font-medium mb-3 text-gray-900">Current Focus</h2>
             <p className="mb-4">
-              These days I&apos;m deeply interested in LLMs and building
-              products around them. I&apos;m exploring how AI can enhance
-              developer productivity and create better user experiences.
+              At Kavia AI, I work on coding agent harnesses, code review bots,
+              and evals. I&apos;m particularly interested in codebase
+              understanding and in making coding agents more reliable.
             </p>
             <p className="mb-4">
               I&apos;m also passionate about open source contributions and
-              believe in giving back to the developer community. My recent focus
-              has been on building developer tools and data systems that can
-              scale effectively.
+              believe in giving back to the developer community. I enjoy
+              experimenting with developer tools, understanding their
+              internals, and occasionally building my own.
             </p>
           </section>
 
