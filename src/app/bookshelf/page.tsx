@@ -1,3 +1,5 @@
+import PageHeader from "@/components/PageHeader";
+
 export default function Bookshelf() {
   const books = {
     "Currently Reading": [
@@ -66,7 +68,7 @@ export default function Bookshelf() {
   return (
     <div className="flex flex-col py-10 px-4 bg-white  text-sm max-w-xl mx-auto">
       <div className="max-w-xl w-full">
-        <h1 className="text-2xl font-semibold mb-6">Bookshelf</h1>
+        <PageHeader title="Bookshelf" />
 
         <p className="text-gray-600 mb-8">
           A collection of books that have influenced my thinking about

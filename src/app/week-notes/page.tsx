@@ -1,6 +1,6 @@
+import PageHeader from "@/components/PageHeader";
 import React from "react";
 import Link from "next/link";
-import BackButton from "@/components/BackButton";
 import { getAllMarkdown, getMarkdownContent } from "@/utils/readMarkdown";
 import path from "path";
 import MarkdownWithIds from "@/components/MarkdownWithIds";
@@ -19,11 +19,8 @@ export default async function WeekNotes() {
     return (
       <div className="relative min-h-screen">
         <div className="flex flex-col py-10 px-4 bg-white text-gray-500 text-sm max-w-xl mx-auto">
-          <h1 className="text-2xl font-semibold mb-6 text-gray-900">Week Notes</h1>
+          <PageHeader title="Week Notes" />
           <p className="italic text-gray-400">Updates coming soon...</p>
-        </div>
-        <div className="fixed right-24 top-10 hidden lg:block">
-          <BackButton />
         </div>
       </div>
     );
@@ -37,7 +34,7 @@ export default async function WeekNotes() {
     <div className="relative min-h-screen">
       <div className="flex flex-col py-10 px-4 bg-white text-gray-500 text-sm max-w-xl mx-auto">
         <div className="max-w-xl w-full">
-          <h1 className="text-2xl font-semibold mb-6 text-gray-900">Week Notes</h1>
+          <PageHeader title="Week Notes" />
           
           <div className="mb-12">
             <h2 className="text-lg font-medium mb-3 text-gray-900">Latest: {latestNoteHeader.title}</h2>
@@ -55,7 +52,7 @@ export default async function WeekNotes() {
                   <li key={week.slug}>
                     <Link
                       href={`/week-notes/${week.slug}`}
-                      className="text-gray-500 hover:text-black underline underline-offset-4 decoration-gray-300 hover:decoration-black transition-colors"
+                      className="text-gray-900 hover:text-black transition-colors"
                     >
                       {week.title}
                     </Link>
@@ -68,9 +65,6 @@ export default async function WeekNotes() {
           </div>
           
         </div>
-      </div>
-      <div className="fixed right-24 top-10 hidden lg:block">
-        <BackButton />
       </div>
     </div>
   );

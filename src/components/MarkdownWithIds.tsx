@@ -6,6 +6,12 @@ import fs from "fs";
 import path from "path";
 import { imageSize } from "image-size";
 
+// Post column is max-w-xl (576px) minus px-4 padding = 544px of content.
+// Below 640px, grids collapse to a single column (see globals.css).
+const FULL_WIDTH_SIZES = "(max-width: 640px) 100vw, 544px";
+const GRID_2_SIZES = "(max-width: 640px) 100vw, 270px";
+const GRID_3_SIZES = "(max-width: 640px) 100vw, 180px";
+
 const imageDimensionsCache = new Map<string, { width: number; height: number }>();
 
 function getLocalImageDimensions(
@@ -155,10 +161,63 @@ export default function MarkdownWithIds({ children }: MarkdownWithIdsProps) {
         </a>
       );
     },
+    p: ({
+      children,
+      className,
+      node: _node,
+      ...props
+    }: React.ComponentPropsWithoutRef<"p"> & { node?: unknown }) => {
+      // A paragraph that is only **bold text** acts as a section label.
+      // CSS :only-child can't see text nodes, so detect it here instead.
+      const kids = React.Children.toArray(children).filter(
+        (c) => !(typeof c === "string" && c.trim() === ""),
+      );
+      const isLabel =
+        kids.length === 1 &&
+        React.isValidElement(kids[0]) &&
+        kids[0].type === components.strong;
+      return (
+        <p
+          className={[className, isLabel && "label"].filter(Boolean).join(" ") || undefined}
+          {...props}
+        >
+          {children}
+        </p>
+      );
+    },
+    div: ({
+      children,
+      className,
+      node: _node,
+      ...props
+    }: React.ComponentPropsWithoutRef<"div"> & { node?: unknown }) => {
+      // Grid photos render much narrower than the column, so tell the
+      // browser their real width to avoid downloading oversized files.
+      const gridSizes = className?.includes("photo-grid--3")
+        ? GRID_3_SIZES
+        : className?.includes("photo-grid--2")
+          ? GRID_2_SIZES
+          : null;
+      const content = gridSizes
+        ? React.Children.map(children, (child) =>
+            React.isValidElement(child)
+              ? React.cloneElement(child as React.ReactElement<{ sizes?: string }>, {
+                  sizes: gridSizes,
+                })
+              : child,
+          )
+        : children;
+      return (
+        <div className={className} {...props}>
+          {content}
+        </div>
+      );
+    },
     img: ({
       src,
       alt,
       className,
+      sizes,
     }: React.ComponentPropsWithoutRef<"img">) => {
       if (!src || typeof src !== "string") return null;
 
@@ -175,8 +234,7 @@ export default function MarkdownWithIds({ children }: MarkdownWithIdsProps) {
           width={dimensions.width}
           height={dimensions.height}
           className={className}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 800px"
-          loading="eager"
+          sizes={sizes ?? FULL_WIDTH_SIZES}
         />
       );
     },

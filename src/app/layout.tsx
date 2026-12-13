@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Footer from "../components/Footer";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
 });
 
@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${dmSans.variable} antialiased text-gray-500 dark:text-gray-400 transition-all duration-300`}>
+      <body className={`${geist.variable} antialiased text-gray-500 dark:text-gray-400 transition-all duration-300`}>
         <div className="min-h-screen flex flex-col">
           <div className="flex-1 px-4">{children}</div>
           <Footer />

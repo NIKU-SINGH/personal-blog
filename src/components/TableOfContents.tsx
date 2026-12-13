@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Heading } from "@/utils/extractHeadings";
 
 interface TableOfContentsProps {
@@ -10,7 +9,6 @@ interface TableOfContentsProps {
 
 export default function TableOfContents({ headings }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>("");
-  const router = useRouter();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,54 +37,56 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
     }
   };
 
-  const goBack = () => {
-    router.back();
-  };
-
   if (headings.length === 0) return null;
 
+  // Indent relative to the shallowest heading, so top-level items sit flush.
+  const minLevel = Math.min(...headings.map((h) => h.level));
+
   return (
-    <nav className="hidden lg:block w-64">
-      <div className="flex items-center gap-2 mb-4">
-        <button
-          onClick={goBack}
-          className="cursor-pointer p-1 hover:bg-gray-100 rounded transition-colors"
-          title="Go back"
-        >
-          <svg
-            className="w-4 h-4 text-gray-600"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 15L3 9m0 0l6-6m-6 6h18"
-            />
-          </svg>
-        </button>
-        <div className="text-sm font-medium ">Index</div>
-      </div>
-      <ul className="space-y-1">
-        {headings.map((heading) => (
-          <li key={heading.id}>
-            <button
-              onClick={() => scrollToHeading(heading.id)}
-              className={`cursor-pointer text-left w-full text-sm transition-all duration-200 hover: relative ${activeId === heading.id
-                  ? " font-medium bg-gray-50 border-l-2 border-gray-400 pl-3"
-                  : "text-gray-600 hover:bg-gray-50 pl-3"
+    <nav className="hidden min-[1100px]:block w-56">
+      <div className="text-sm font-medium mb-4 px-2">Index</div>
+      <ul className="space-y-0.5">
+        {headings.map((heading) => {
+          const isActive = activeId === heading.id;
+          return (
+            <li key={heading.id}>
+              <button
+                onClick={() => scrollToHeading(heading.id)}
+                aria-current={isActive ? "location" : undefined}
+                className={`cursor-pointer flex items-start gap-1.5 w-full text-left text-sm leading-snug rounded-lg px-2 py-1 transition-colors duration-150 ${
+                  isActive
+                    ? "bg-gray-100 text-gray-900"
+                    : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
                 }`}
-              style={{
-                paddingLeft: `${(heading.level - 1) * 12 + 12}px`,
-              }}
-            >
-              {heading.text}
-            </button>
-          </li>
-        ))}
+              >
+                {/* Fixed-width slot so text doesn't shift when the check moves */}
+                <span className="w-3.5 h-[1.375em] shrink-0 flex items-center">
+                  {isActive && (
+                    <svg
+                      className="w-3.5 h-3.5"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 8.5l3.25 3.25L13 4.75" />
+                    </svg>
+                  )}
+                </span>
+                <span
+                  style={{
+                    paddingLeft: `${(heading.level - minLevel) * 12}px`,
+                  }}
+                >
+                  {heading.text}
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
