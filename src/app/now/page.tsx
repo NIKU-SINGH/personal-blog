@@ -65,9 +65,7 @@ export default async function Now() {
           </article>
         </div>
       </div>
-      <div className="fixed right-6 top-10">
-        <TableOfContents headings={headings} />
-      </div>
+      <TableOfContents headings={headings} />
     </div>
   );
 }
