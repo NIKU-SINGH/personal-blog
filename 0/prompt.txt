@@ -1,0 +1,17 @@
+You remember, like for the listing of the blog sections or items or index, we use to show it on the right side. Can you show it like this at the bottom and the center, like a floating this thing, and make it like a glass morphism? And as soon as we progress, the circular should be, progress bar should be completed. And like you can also hover on, click on it and jump to it as well. And yeah,
+
+---
+
+So one thing that you're doing is like you are constantly changing the size of this thing. Maybe you can keep it that constant and no need to show a scroll bar inside this thing when we expand it. And like there should be smooth effect. As soon as I hover to different sections, the text should change, not the width of that component. Okay, currently as soon as I scroll on different sections, the size is changing along with the text.
+
+---
+
+Once I reached it completely at the bottom, the circular is closed, add a tick mark and just close it, but not permanently like for the last section. You don't need to show it when I'm at the end. As soon as I scroll it a bit more top, like you can just again show it.
+
+---
+
+The tick mark should be completely black circle inside of and then a white tick.
+
+---
+
+create a PR for this and merge it to main.
