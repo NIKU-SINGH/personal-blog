@@ -80,9 +80,7 @@ export default async function BlogPage({
             <MarkdownWithIds>{content as string}</MarkdownWithIds>
           </article>
         </div>
-        <div className="fixed right-6 top-10">
-          <TableOfContents headings={headings} />
-        </div>
+        <TableOfContents headings={headings} />
       </div>
     </main>
   );
